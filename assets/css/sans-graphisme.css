@@ -1,0 +1,9 @@
+/* V1 sans graphisme : ce que la mise en gris automatique ne peut pas deviner.
+   Chargé en dernier. Boutons principaux et choix actifs en foncé, photos en cadre barré. */
+img[src$="photo.svg"] { object-fit: fill; filter: none !important; border: 1px solid #c4c4c4; }
+.btn-action, .btn-action:hover { background: #333; color: #fff; border-color: #333; }
+.btn-clair, .btn-glace, .btn-fantome { background: #fff; color: #222; border-color: #999; }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+/* Champs de recherche posés sur un bandeau */
+input.saisie, select.saisie, textarea.saisie { background-color: #fff; }
+.pastille { border-color: #fff; background: #333; color: #fff; }

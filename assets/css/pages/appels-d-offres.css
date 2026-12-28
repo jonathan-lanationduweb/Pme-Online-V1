@@ -1,0 +1,120 @@
+/* appels-d-offres.html · E14 · Tableau de données (préfixe gaol-) */
+.gaol-tete { background: #e6e6e6; color: #444; padding: 48px 0 56px; }
+.gaol-tete-int { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end; }
+.gaol-sur { font-size: 13px; font-weight: 600; color: #444; }
+.gaol-titre { font-size: clamp(40px, 5vw, 60px); color: #222; margin: 4px 0 12px; }
+.gaol-intro { max-width: 52ch; }
+.gaol-chiffres { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--filet-clair); }
+.gaol-chiffres div { padding: 16px 16px 0 0; }
+.gaol-chiffres dt { font-size: 13px; color: #555; }
+.gaol-chiffres dd { font-size: 32px; color: #222; line-height: 1.2; }
+
+.gaol-corps { margin-top: -24px; }
+.gaol-barre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-carte); background: #ffffff; box-shadow: 0 0 0 1px #999; }
+.gaol-vues, .gaol-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.gaol-vues .puce { min-height: 36px; padding-inline: 14px; border: 0; cursor: pointer; font-size: 14px; }
+.gaol-alerte-ok { margin-top: 12px; padding: 12px 16px; border-radius: var(--r-controle); background: var(--glace-voile); font-size: 15px; }
+.gaol-alerte-ok[hidden] { display: none; }
+
+.gaol-filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 24px 0 16px; }
+.gaol-filtres-lib { font-size: 13px; font-weight: 600; color: #444; margin-right: 4px; }
+.gaol-filtres .puce { border: 1px solid transparent; cursor: pointer; }
+.gaol-filtres .puce[aria-pressed="false"] { background: transparent; border-color: var(--filet-fort); }
+.gaol-filtres .puce[aria-pressed="false"]:hover { border-color: #222; }
+.gaol-bientot { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: 14px; font-weight: 500; cursor: pointer; }
+.gaol-bientot input { width: 18px; height: 18px; accent-color: #222; }
+
+/* Table */
+.gaol-cadre { border: 1px solid var(--filet); border-radius: var(--r-carte); overflow: hidden; }
+.gaol-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.gaol-table thead th { background: var(--surface-2); text-align: left; padding: 0; }
+.gaol-table thead button { display: inline-flex; align-items: center; gap: 6px; width: 100%; padding: 12px 16px; border: 0; background: none; font-size: 13px; font-weight: 600; color: #222; cursor: pointer; }
+.gaol-table thead button svg { width: 12px; height: 12px; opacity: .35; transition: transform .2s var(--courbe), opacity .2s; }
+.gaol-table th[aria-sort="ascending"] svg { opacity: 1; color: #555; transform: rotate(180deg); }
+.gaol-table th[aria-sort="descending"] svg { opacity: 1; color: #555; }
+.gaol-table thead .gaol-num button { justify-content: flex-end; }
+.gaol-table td { padding: 16px; border-top: 1px solid var(--filet); vertical-align: top; }
+.gaol-table tbody tr { transition: background-color .15s; }
+.gaol-table tbody tr:hover { background: var(--surface); }
+.gaol-num { text-align: right; white-space: nowrap; }
+.gaol-objet { display: block; font-weight: 600; color: #222; text-decoration: none; }
+.gaol-objet:hover { text-decoration: underline; text-decoration-color: #555; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.gaol-sous { display: block; font-size: 13px; color: #444; margin-top: 2px; }
+.gaol-ach { display: inline-flex; align-items: center; gap: 6px; }
+.gaol-reb { display: block; font-size: 14px; }
+.gaol-reb-proche { color: #222; font-weight: 400; }
+.gaol-date { display: block; font-size: 12px; color: #444; }
+.gaol-vide { padding: 48px 24px; text-align: center; }
+.gaol-vide[hidden] { display: none; }
+.gaol-vide-titre { font-family: var(--titre); letter-spacing: -.02em; font-size: 26px; }
+.gaol-pied-table { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.gaol-rappel { display: flex; gap: 10px; align-items: flex-start; margin-top: 32px; padding: 16px 20px; border-radius: var(--r-carte); background: var(--glace-voile); font-size: 15px; }
+.gaol-rappel svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: #222; }
+
+@media (max-width: 960px) {
+  .gaol-tete-int { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 760px) {
+  .gaol-tete { padding: 32px 0 48px; }
+  .gaol-chiffres dd { font-size: 26px; }
+  .gaol-bientot { margin-left: 0; }
+  .gaol-cadre { border: 0; overflow: visible; }
+  .gaol-table thead { display: none; }
+  .gaol-table, .gaol-table tbody { display: block; }
+  .gaol-table tbody { display: grid; gap: 12px; }
+  .gaol-table tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 16px; border: 1px solid var(--filet); border-radius: var(--r-carte); }
+  .gaol-table tbody tr[hidden] { display: none; }
+  .gaol-table td { display: block; padding: 0; border: 0; text-align: left; }
+  .gaol-table td[data-l="Objet"] { grid-column: 1 / -1; }
+  .gaol-table td[data-l="Clôture"] { grid-column: 2; grid-row: 2 / span 2; text-align: right; }
+  .gaol-table td[data-l="Lieu"]::before, .gaol-table td[data-l="Budget HT"]::before { content: attr(data-l) " · "; font-family: var(--interface); color: #444; font-size: 13px; }
+}
+
+.gaol-lndw { padding-bottom: 64px; }
+.gaol-note-visiteur { margin: 0 0 14px; padding: 12px 16px; border-radius: 4px; background: var(--glace-voile); font-size: 14px; }
+
+/* Onglets : appels d'offres, missions et emplois, offres des entreprises */
+.gaol-onglets { display: flex; gap: 4px; margin-top: 28px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--filet-clair); }
+.gaol-onglets a { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 12px 12px 10px; border-bottom: 2px solid transparent; font-size: 15px; font-weight: 500; color: #444; text-decoration: none; }
+.gaol-onglets a:hover { color: #222; }
+.gaol-onglets [aria-current="page"] { color: #222; font-weight: 600; border-bottom-color: #bbb; }
+.gaol-onglets .mono { font-size: 12px; padding: 1px 6px; border-radius: 4px; background: rgb(0 0 0 / 0.1); color: #444; }
+.gaol-vue[hidden] { display: none !important; }
+#v-missions, #v-promos { margin-top: 0; padding-top: 28px; }
+.gof-outils { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.gof-puces { display: flex; gap: 6px; flex-wrap: wrap; }
+.gof-puces .puce { border: 0; cursor: pointer; font: inherit; font-size: 14px; }
+.gof-puces .puce[aria-pressed="true"] { background: #333; ; ; color: #fff; }
+.gof-meta { font-size: 14px; color: #444; }
+.gof-meta strong { color: #222; font-weight: 600; }
+.gof-meta .sceau, .gof-promos .sceau { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; color: #555; --coche: #fff; }
+
+.gof-travail { display: grid; gap: 10px; }
+.gof-travail li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 24px; align-items: center; padding: 18px 20px; border: 1px solid var(--filet); border-radius: var(--r-carte); background: #ffffff; }
+.gof-travail li[hidden] { display: none; }
+.gof-travail li:hover { border-color: var(--filet-fort); }
+.gof-type { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #ececec; color: #222; font-size: 12px; font-weight: 600; }
+.gof-type-emploi { background: #e6e6e6; color: #444; }
+.gof-type-st { background: none; box-shadow: inset 0 0 0 1px var(--filet-fort); }
+.gof-travail h2 { margin: 6px 0 2px; font-size: 18px; font-weight: 600; line-height: 1.3; }
+.gof-travail h2 a { color: #222; text-decoration: none; }
+.gof-travail h2 a:hover { text-decoration: underline; text-decoration-color: #555; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.gof-travail dl { display: flex; gap: 28px; }
+.gof-travail dt { font-size: 12px; color: #444; }
+.gof-travail dd { font-size: 15px; font-weight: 600; white-space: nowrap; }
+
+.gof-intro { color: #444; margin-bottom: 16px; }
+.gof-promos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.gof-promos li { display: grid; align-content: start; gap: 8px; padding: 20px; border: 1px solid var(--filet); border-radius: var(--r-carte); background: #ffffff; font-size: 14px; color: #444; }
+.gof-remise { justify-self: start; padding: 4px 10px; border-radius: 4px; background: #d4d4d4; color: #222; font-size: 18px; font-weight: 600; }
+.gof-promos h2 { font-size: 18px; font-weight: 600; color: #222; line-height: 1.3; }
+.gof-fin { font-size: 13px; font-weight: 600; color: #222; }
+.gof-promos .lien { justify-self: start; margin-top: 4px; }
+
+
+@media (max-width: 1080px) { .gof-promos { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) {
+  .gof-travail li { grid-template-columns: 1fr; gap: 12px; }
+  .gof-travail .btn { justify-content: center; }
+  .gof-promos { grid-template-columns: 1fr; }
+}
