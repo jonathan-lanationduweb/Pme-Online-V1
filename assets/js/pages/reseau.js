@@ -88,7 +88,7 @@
     var post = a.closest('.gr-post'), act = a.dataset.act;
     if (act === 'partager') {
       var o = fiche(post);
-      PMESocial.partager({ titre: o.titre, url: o.url, story: function () { story(o.titre); }, fini: function () { nb(post.querySelector('[data-n="p"]'), 1); } });
+      PMESocial.partager({ titre: o.titre, url: o.url, fini: function () { nb(post.querySelector('[data-n="p"]'), 1); } });
       return;
     }
     if (act === 'commenter') { PMESocial.commentaires(suivi(post), true); return; }
@@ -120,14 +120,10 @@
 
   /* Ce qu'on partage ou enregistre */
   function fiche(post) {
-    var t = post.querySelector('.s-rdv-titre, .gr-ao-titre, .gr-question, a.gr-article, .gr-texte'), im = post.querySelector('img.gr-visuel');
+    var t = post.querySelector('.gr-ao-titre, .gr-question, a.gr-article, .gr-texte'), im = post.querySelector('img.gr-visuel');
     return { id: 'reseau-' + post.id, titre: t ? t.textContent.trim().slice(0, 120) : 'Publication', sous: post.querySelector('.gr-nom').textContent, ini: post.querySelector('.gr-logo').textContent, img: im ? im.getAttribute('src') : '', url: 'reseau.html#' + post.id, tmp: post.dataset.auteur === 'moi' };
   }
-  /* Publier : publication ou story */
-  function story(v) {
-    var s = document.getElementById('gr-story-moi'), r = s.querySelector('.gr-rond'), c = moi();
-    r.innerHTML = '<span class="gr-ini gr-ini-a"></span>'; r.firstChild.textContent = c ? c.ini : 'V'; r.classList.add('gr-neuf'); s.title = v;
-  }
+  /* Publier */
   function publier(p) {
     var v = p.texte;
     var c = moi() || { ini: 'V', nom: 'Vous', role: '' }, tags = (v.match(/#[\wÀ-ÿ]+/g) || []).map(function (x) { return x.slice(1); });
@@ -142,8 +138,7 @@
     fil.prepend(art); vue('actualites'); document.getElementById('gr-raz').click();
     return art;
   }
-  PMESocial.installer({ types: [['Actualité', 'Actualité'], ['Offre', 'Offre'], ['Question', 'Question']], publie: publier, story: function (p) { story(p.texte || 'Photo'); } });
-  document.getElementById('gr-story-moi').addEventListener('click', function () { document.querySelector('.s-barre [data-creer="story"]').click(); });
+  PMESocial.installer({ types: [['Actualité', 'Actualité'], ['Offre', 'Offre'], ['Question', 'Question']], publie: publier });
 
   /* Invitations : rail et onglet synchronisés */
   var traitees = {};
@@ -183,94 +178,6 @@
     });
   });
 
-
-  /* Stories : défilement à la main (glisser), flèches, lecteur plein écran */
-  var rang = document.querySelector('.gr-stories-liste'), fg = document.querySelector('.gr-defil-g'), fd = document.querySelector('.gr-defil-d');
-  function majFleches() { fg.hidden = rang.scrollLeft < 8; fd.hidden = rang.scrollLeft + rang.clientWidth > rang.scrollWidth - 8; }
-  rang.addEventListener('scroll', majFleches, { passive: true }); window.addEventListener('resize', majFleches); majFleches();
-  fg.addEventListener('click', function () { rang.scrollBy({ left: -rang.clientWidth * .8, behavior: 'smooth' }); });
-  fd.addEventListener('click', function () { rang.scrollBy({ left: rang.clientWidth * .8, behavior: 'smooth' }); });
-  var glisse = null, aGlisse = false;
-  rang.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; glisse = { x: e.clientX, l: rang.scrollLeft }; aGlisse = false; });
-  window.addEventListener('pointermove', function (e) {
-    if (!glisse) return; var dx = e.clientX - glisse.x;
-    if (Math.abs(dx) > 5) { aGlisse = true; rang.classList.add('gr-glisse'); }
-    if (aGlisse) rang.scrollLeft = glisse.l - dx;
-  });
-  window.addEventListener('pointerup', function () { glisse = null; rang.classList.remove('gr-glisse'); });
-  rang.addEventListener('click', function (e) { if (aGlisse) { e.preventDefault(); e.stopPropagation(); aGlisse = false; } }, true);
-  rang.addEventListener('dragstart', function (e) { e.preventDefault(); });
-
-  var STORIES = [
-    { nom: 'Brasserie du Quai', ini: 'BQ', c: '', meta: 'Restauration · Nantes', img: 'photo.svg', t: 'Nouvelle carte d\'hiver en salle dès lundi. On cherche toujours un fournisseur de bois local.', h: 'il y a 2 h' },
-    { nom: 'Transports Vasseur', ini: 'TV', c: 'a', meta: 'Logistique · Amiens', img: 'photo.svg', t: 'Deux camions frigorifiques de plus sur la ligne Amiens – Lille à partir de janvier.', h: 'il y a 5 h' },
-    { nom: 'Numérique Garonne', ini: 'NG', c: 'g', meta: 'Services informatiques · Toulouse', img: 'photo.svg', t: 'Atelier ouvert jeudi : sauvegardes et facture électronique pour les TPE.', h: 'il y a 7 h' },
-    { nom: 'Imprimerie des Deux Rives', ini: 'DR', c: '', meta: 'Imprimerie · Bordeaux', img: 'photo.svg', t: 'Nouvelle presse livrée. Délais de 48 h sur les catalogues jusqu\'à 2 000 exemplaires.', h: 'il y a 9 h' },
-    { nom: 'Maison Duval', ini: 'MD', c: 'a', meta: 'Boulangerie · Rennes', img: 'photo.svg', t: 'Les galettes des rois pour les comités d\'entreprise se commandent dès maintenant.', h: 'hier' },
-    { nom: 'Bureau d\'études Aubrac', ini: 'BA', c: '', meta: 'Ingénierie · Clermont', img: 'photo.svg', t: 'Nous recrutons un dessinateur projeteur structure, en CDI.', h: 'hier' },
-    { nom: 'Électricité Marchand', ini: 'EM', c: 'g', meta: 'Bâtiment · Dijon', img: 'photo.svg', t: 'Chantier terminé : mise aux normes complète d\'un atelier de 800 m².', h: 'hier' },
-    { nom: 'Métallerie Duclos', ini: 'DU', c: 'a', meta: 'Métallerie · Vénissieux', img: 'photo.svg', t: 'Garde-corps sur mesure : nos délais repassent à 3 semaines.', h: 'il y a 2 j' },
-    { nom: 'Fermetures Bonnard', ini: 'FB', c: '', meta: 'Portes et fermetures · Villeurbanne', img: 'photo.svg', t: 'Portes coupe-feu : visite de contrôle offerte aux clients de 2026.', h: 'il y a 2 j' },
-    { nom: 'Atelier Morel', ini: 'AM', c: 'a', meta: 'Menuiserie et agencement · Lyon 7e', img: 'photo.svg', t: 'Banque d\'accueil en chêne massif terminée pour une pharmacie lyonnaise.', h: 'il y a 3 j' },
-    { nom: 'Pharmacie des Brotteaux', ini: 'PB', c: 'g', meta: 'Santé · Lyon 6e', img: 'photo.svg', t: 'Travaux de rénovation de l\'officine en février : nous recevons vos devis.', h: 'il y a 3 j' },
-    { nom: 'BTP Saône Construction', ini: 'SC', c: '', meta: 'Gros œuvre · Mâcon', img: 'photo.svg', t: 'Lot menuiserie à confier sur un chantier de 24 logements. Dossier sur l\'appel d\'offres.', h: 'il y a 4 j' },
-    { nom: 'Maison Ferrand', ini: 'MF', c: 'a', meta: 'Prêt-à-porter · Lyon 2e', img: 'photo.svg', t: 'Trois boutiques à agencer d\'ici le printemps. Les réponses sont ouvertes.', h: 'il y a 4 j' },
-    { nom: 'Garage du Lac', ini: 'GL', c: 'g', meta: 'Entretien automobile · Annecy', img: 'photo.svg', t: 'Nouvel atelier poids lourds ouvert aux flottes d\'entreprise.', h: 'il y a 5 j' }
-  ];
-  var lec = document.getElementById('gr-lecteur'), barres = document.getElementById('gr-lec-barres'), cour = 0, minuteur = null, debut = 0, reste = 5000, DUREE = 5000, enPause = false, retourFocus = null;
-  barres.innerHTML = STORIES.map(function () { return '<span><i></i></span>'; }).join('');
-  function montrer(n) {
-    if (n < 0) n = 0; if (n >= STORIES.length) { fermer(); return; }
-    cour = n; var st = STORIES[n];
-    var logo = document.getElementById('gr-lec-logo'); logo.textContent = st.ini; logo.className = 'gr-logo' + (st.c ? ' gr-logo-' + st.c : '');
-    document.getElementById('gr-lec-nom').textContent = st.nom;
-    document.getElementById('gr-lec-meta').textContent = st.meta + ' · ' + st.h;
-    var img = document.getElementById('gr-lec-img'); img.src = '../assets/images/' + st.img;
-    document.getElementById('gr-lec-texte').textContent = st.t;
-    document.getElementById('gr-lec-q').placeholder = 'Répondre à ' + st.nom;
-    var u = lec.querySelector('[data-lec="utile"]'); u.setAttribute('aria-pressed', !!st.u);
-    barres.querySelectorAll('span').forEach(function (b, k) { var i = b.firstChild; i.style.transition = 'none'; i.style.width = k < n ? '100%' : '0%'; });
-    var lien = rang.querySelector('[data-story="' + n + '"] .gr-rond'); if (lien) lien.classList.remove('gr-neuf');
-    reste = DUREE; lancer();
-  }
-  function lancer() {
-    clearTimeout(minuteur); if (enPause) return;
-    var i = barres.children[cour].firstChild; void i.offsetWidth;
-    i.style.transition = 'width ' + reste + 'ms linear'; i.style.width = '100%';
-    debut = Date.now(); minuteur = setTimeout(function () { montrer(cour + 1); }, reste);
-  }
-  function pause(on) {
-    if (lec.hidden || on === enPause) return; enPause = on;
-    var i = barres.children[cour].firstChild;
-    if (on) { clearTimeout(minuteur); reste = Math.max(0, reste - (Date.now() - debut)); i.style.transition = 'none'; i.style.width = getComputedStyle(i).width; }
-    else lancer();
-  }
-  function ouvrir(n) { retourFocus = document.activeElement; lec.hidden = false; document.body.style.overflow = 'hidden'; enPause = false; montrer(n); document.getElementById('gr-lec-x').focus(); }
-  function fermer() { clearTimeout(minuteur); lec.hidden = true; document.body.style.overflow = ''; if (retourFocus) retourFocus.focus(); }
-  rang.querySelectorAll('[data-story]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); ouvrir(+a.dataset.story); }); });
-  lec.querySelector('.gr-lec-prec').addEventListener('click', function () { montrer(cour - 1); });
-  lec.querySelector('.gr-lec-suiv').addEventListener('click', function () { montrer(cour + 1); });
-  document.getElementById('gr-lec-x').addEventListener('click', fermer);
-  lec.addEventListener('click', function (e) { if (e.target === lec) fermer(); });
-  ['pointerdown'].forEach(function (ev) { lec.querySelector('.gr-lec-cadre').addEventListener(ev, function (e) { if (!e.target.closest('form, button, a')) pause(true); }); });
-  window.addEventListener('pointerup', function () { if (!lec.hidden && document.activeElement.id !== 'gr-lec-q') pause(false); });
-  document.getElementById('gr-lec-q').addEventListener('focus', function () { pause(true); });
-  document.getElementById('gr-lec-q').addEventListener('blur', function () { pause(false); });
-  document.addEventListener('keydown', function (e) {
-    if (lec.hidden) return;
-    if (e.key === 'Escape') fermer();
-    if (document.activeElement.id === 'gr-lec-q') return;
-    if (e.key === 'ArrowRight') montrer(cour + 1);
-    if (e.key === 'ArrowLeft') montrer(cour - 1);
-  });
-  lec.querySelector('[data-lec="utile"]').addEventListener('click', function () {
-    if (garde()) return; var st = STORIES[cour]; st.u = !st.u; this.setAttribute('aria-pressed', st.u);
-  });
-  document.getElementById('gr-lec-rep').addEventListener('submit', function (e) {
-    e.preventDefault(); if (garde()) return;
-    var q = document.getElementById('gr-lec-q'); if (!q.value.trim()) return;
-    q.value = ''; q.placeholder = 'Message envoyé à ' + STORIES[cour].nom + ' (démonstration)'; q.blur();
-  });
 
   /* Double-clic sur une photo = Utile, comme sur les réseaux */
   fil.addEventListener('dblclick', function (e) {

@@ -14,12 +14,13 @@
 .grs-populaires button { padding: 4px 10px; border: 1px solid var(--filet-fort); border-radius: 4px; background: rgb(255 255 255 / 0.5); font: inherit; font-size: 13px; font-weight: 500; color: #222; cursor: pointer; }
 .grs-populaires button:hover { background: #ffffff; border-color: #222; }
 .grs-chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grs-chiffres > div:last-child { grid-column: 1 / -1; }
 .grs-chiffres > div { padding: 14px 16px; border-radius: 4px; background: rgb(255 255 255 / 0.6); }
 .grs-chiffres dt { font-size: 13px; color: #444; }
 .grs-chiffres dd { font-size: 26px; color: #222; }
 
 .grs-section { padding-top: 56px; }
-.grs-portes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: -28px; position: relative; }
+.grs-portes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: -28px; position: relative; }
 .grs-porte { display: grid; grid-template-rows: 150px 1fr; overflow: hidden; border-radius: var(--r-panneau); background: #ffffff; border: 1px solid var(--filet); box-shadow: 0 0 0 1px #999; color: #222; text-decoration: none; transition: transform .25s var(--courbe), border-color .25s var(--courbe); }
 .grs-porte:hover { transform: translateY(-3px); border-color: var(--filet-fort); }
 .grs-porte img { width: 100%; height: 100%; object-fit: cover; }
@@ -109,7 +110,8 @@
   .grs-portes { grid-template-columns: 1fr; }
   .grs-porte { grid-template-rows: 120px 1fr; }
   .grs-tete-grille, .grs-outil { grid-template-columns: 1fr; gap: 28px; }
-  .grs-chiffres { grid-template-columns: repeat(4, 1fr); }
+  .grs-chiffres { grid-template-columns: repeat(3, 1fr); }
+  .grs-chiffres > div:last-child { grid-column: auto; }
   .grs-parcours { grid-template-columns: 1fr; }
   .grs-biblio { grid-template-columns: 1fr; }
   .grs-filtres { position: static; display: flex; flex-wrap: wrap; gap: 0 24px; }
@@ -123,6 +125,7 @@
   .grs-themes { grid-template-columns: 1fr 1fr; }
   .grs-grille { grid-template-columns: 1fr; }
   .grs-chiffres { grid-template-columns: 1fr 1fr; }
+  .grs-chiffres > div:last-child { grid-column: 1 / -1; }
   .grs-cherche { flex-wrap: wrap; }
   .grs-cherche .btn { width: 100%; justify-content: center; }
   .grs-cherche > svg { top: 32px; }

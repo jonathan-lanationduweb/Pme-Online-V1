@@ -5,10 +5,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fil d'activité · PME-Online · V1 sans graphisme</title>
-<link rel="stylesheet" href="../assets/css/socle.css?v=2">
-<link rel="stylesheet" href="../assets/css/social.css?v=2">
-<link rel="stylesheet" href="../assets/css/pages/fil.css?v=2">
-<link rel="stylesheet" href="../assets/css/sans-graphisme.css?v=2">
+<link rel="stylesheet" href="../assets/css/socle.css?v=3">
+<link rel="stylesheet" href="../assets/css/social.css?v=3">
+<link rel="stylesheet" href="../assets/css/pages/fil.css?v=3">
+<link rel="stylesheet" href="../assets/css/sans-graphisme.css?v=3">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -42,13 +42,13 @@
   <symbol id="f-salut" viewBox="0 0 16 16"><path d="M5.5 10V3.5a1 1 0 0 1 2 0V7m0 0V2.5a1 1 0 0 1 2 0V7m0 0V3.5a1 1 0 0 1 2 0v6a4.5 4.5 0 0 1-4.5 4.5h-.3a4 4 0 0 1-3.2-1.6L2 9.6a1 1 0 0 1 1.5-1.3L5.5 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <header class="entete" id="entete" data-acces="membre"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=2"></script>
-<script src="../assets/js/interrupteur.js?v=2"></script>
+<script src="../assets/js/socle.js?v=3"></script>
+<script src="../assets/js/interrupteur.js?v=3"></script>
 
 <main id="contenu" class="gfi-app">
   <div class="conteneur gfi-grille">
 
-    <!-- Colonne gauche : mon entreprise, raccourcis, cercles -->
+    <!-- Colonne gauche : mon entreprise, raccourcis -->
     <aside class="gfi-gauche entree" aria-label="Mon espace">
       <section class="gfi-moi sur-sombre">
         <div class="gfi-moi-tete">
@@ -75,24 +75,14 @@
         <a href="publier.html"><svg><use href="#i-plus"/></svg>Publier un appel d'offres</a>
         <a href="reseau.html"><svg><use href="#f-partenaire"/></svg>Mon réseau</a>
         <a href="guide.html"><svg><use href="#i-annuaire"/></svg>Guide PME</a>
-        <a href="academie.html"><svg><use href="#i-horloge"/></svg>Académie</a>
       </nav>
 
-      <section class="gfi-cercles" aria-labelledby="gfi-t-cercles">
-        <h2 class="gfi-petit-titre" id="gfi-t-cercles">Mes cercles</h2>
-        <ul>
-          <li><a href="cercle.html"><span class="gfi-carre gfi-carre-amarante" aria-hidden="true">BR</span><span>Artisans du bois du Rhône</span><span class="gfi-nouveau mono" aria-label="3 nouveautés">3</span></a></li>
-          <li><a href="cercles.html"><span class="gfi-carre" aria-hidden="true">G7</span><span>Dirigeants de Gerland</span></a></li>
-          <li><a href="cercles.html"><span class="gfi-carre gfi-carre-glace" aria-hidden="true">EX</span><span>Exporter depuis Lyon</span></a></li>
-        </ul>
-        <a class="lien" href="cercles.html">Tous les cercles</a>
-      </section>
     </aside>
 
     <!-- Fil central -->
     <div class="gfi-centre">
       <div class="gfi-accueil entree" id="gfi-accueil">
-        <p><strong>Bonjour Claire.</strong> Ici s'affichent les travaux, besoins et rendez-vous des entreprises que vous suivez et de vos cercles, du plus récent au plus ancien.</p>
+        <p><strong>Bonjour Claire.</strong> Ici s'affichent les travaux, besoins et questions des entreprises que vous suivez, du plus récent au plus ancien.</p>
         <button class="gfi-fermer" type="button" aria-label="Masquer ce message"><svg width="16" height="16"><use href="#i-croix"/></svg></button>
       </div>
 
@@ -101,7 +91,6 @@
         <div class="s-barre-act s-barre-4">
           <button class="btn btn-contour" type="button" data-creer="publication" data-genre="travail"><svg width="18" height="18" aria-hidden="true"><use href="#f-photo"/></svg>Montrer un travail</button>
           <button class="btn btn-contour" type="button" data-creer="publication" data-genre="besoin"><svg width="18" height="18" aria-hidden="true"><use href="#f-partenaire"/></svg>Chercher un partenaire</button>
-          <button class="btn btn-contour" type="button" data-creer="publication" data-genre="rdv"><svg width="18" height="18" aria-hidden="true"><use href="#f-agenda"/></svg>Proposer un rendez-vous</button>
           <button class="btn btn-contour" type="button" data-creer="publication" data-genre="question"><svg width="18" height="18" aria-hidden="true"><use href="#f-question"/></svg>Poser une question</button>
         </div>
       </section>
@@ -110,7 +99,6 @@
         <button class="puce" type="button" aria-pressed="true" data-type="tout">Tout</button>
         <button class="puce" type="button" aria-pressed="false" data-type="travail">Travaux</button>
         <button class="puce" type="button" aria-pressed="false" data-type="besoin">Besoins</button>
-        <button class="puce" type="button" aria-pressed="false" data-type="rdv">Rendez-vous</button>
         <button class="puce" type="button" aria-pressed="false" data-type="question">Questions</button>
       </div>
 
@@ -164,12 +152,6 @@
             </div>
             <a class="btn btn-action btn-petit" href="appel-d-offres.html">Voir et répondre</a>
           </div>
-        </article>
-
-        <article id="fil-4" class="gfi-pub" data-type="rdv">
-          <p class="gfi-type"><svg width="16" height="16" aria-hidden="true"><use href="#f-agenda"/></svg>Rendez-vous · cercle Dirigeants de Gerland</p>
-          <div data-rdv="gerland"></div>
-          <footer class="gfi-actions"></footer>
         </article>
 
         <article id="fil-5" class="gfi-pub gfi-question" data-type="question">
@@ -243,7 +225,7 @@
         <h2 class="gfi-bloc-titre" id="gfi-t-sug">À connaître</h2>
         <ul class="gfi-personnes">
           <li><span class="gfi-carre" aria-hidden="true">IG</span><span><strong>Imprimerie Gerland</strong><span class="gfi-meta">Impression · <span class="mono">0,8 km</span></span></span><button class="btn btn-contour btn-petit gfi-bascule" type="button" aria-pressed="false" data-on="Invitée">Se connecter</button></li>
-          <li><span class="gfi-carre gfi-carre-amarante" aria-hidden="true">CB</span><span><strong>Charpentes Bréchard</strong><span class="gfi-meta">Charpente · cercle commun</span></span><button class="btn btn-contour btn-petit gfi-bascule" type="button" aria-pressed="false" data-on="Invitée">Se connecter</button></li>
+          <li><span class="gfi-carre gfi-carre-amarante" aria-hidden="true">CB</span><span><strong>Charpentes Bréchard</strong><span class="gfi-meta">Charpente · relation commune</span></span><button class="btn btn-contour btn-petit gfi-bascule" type="button" aria-pressed="false" data-on="Invitée">Se connecter</button></li>
         </ul>
         <a class="lien" href="reseau.html">Plus de suggestions</a>
       </section>
@@ -274,15 +256,14 @@
       <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
     </div>
     <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
-    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="blog.html">Blog</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
     <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
     <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs · Site conçu par <a href="https://lanationduweb.fr" rel="noopener">La Nation du Web</a></span></p>
   </div>
 </footer>
 
-<script src="../assets/js/commentaires.js?v=2"></script>
-<script src="../assets/js/social.js?v=2"></script>
-<script src="../assets/js/rdv.js?v=2"></script>
-<script src="../assets/js/pages/fil.js?v=2"></script>
+<script src="../assets/js/commentaires.js?v=3"></script>
+<script src="../assets/js/social.js?v=3"></script>
+<script src="../assets/js/pages/fil.js?v=3"></script>
 </body>
 </html>

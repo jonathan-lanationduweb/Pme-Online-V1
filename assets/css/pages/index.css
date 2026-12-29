@@ -78,7 +78,7 @@
 .gi-t-reseau { grid-column: span 2; }
 .gi-t-forum { grid-column: span 2; min-height: 240px; }
 .gi-t-devis, .gi-t-ao { grid-column: span 3; }
-.gi-t-guide, .gi-t-academie { grid-column: span 3; }
+.gi-t-guide { grid-column: span 6; }
 .gi-t-guide { background: #ececec; color: #222; border-color: #bbb; }
 .gi-t-guide:hover { background: #ffffff; border-color: #222; }
 .gi-t-guide .gi-tuile-tag { color: #222; }

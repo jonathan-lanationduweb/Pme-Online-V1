@@ -10,6 +10,7 @@
 .s-barre-act { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .s-barre-act .btn { justify-content: center; min-height: 48px; padding-inline: 10px; text-align: center; line-height: 1.25; font-size: 15px; }
 .s-barre-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.s-barre-4 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .s-barre-act .s-ic { width: 20px; height: 20px; }
 html[data-compte="visiteur"] :is(.s-barre, .s-flottant) { display: none; }
 .s-flottant { display: none; }
@@ -235,25 +236,6 @@ button.s-diese:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 /* ---------- Rendez-vous ---------- */
-.s-rdv { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px 16px; }
-.s-rdv-date { display: grid; justify-items: center; align-content: center; gap: 2px; align-self: start; padding: 12px 0; border-radius: 4px; background: #e6e6e6; color: #444; font-size: 14px; }
-.s-rdv-date strong { font-family: var(--titre); font-weight: 600; font-size: 34px; line-height: 1; letter-spacing: -.02em; color: #222; }
-.s-rdv-corps { display: grid; gap: 6px; min-width: 0; font-size: 15px; line-height: 1.45; }
-.s-rdv-titre { font-size: 19px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
-.s-rdv-quand { font-weight: 600; }
-.s-rdv-ligne { display: flex; align-items: flex-start; gap: 8px; color: #444; }
-.s-rdv-ligne .s-ic { flex: none; width: 20px; height: 20px; }
-.s-rdv-ligne span { min-width: 0; overflow-wrap: anywhere; }
-.s-rdv-pied { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
-.s-rdv-pied .btn { min-height: 48px; min-width: 140px; justify-content: center; }
-.s-rdv-etat { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
-.s-rdv-oui { padding: 0 14px 0 10px; border-radius: 4px; background: #ececec; }
-.s-rdv-lien { min-height: 44px; padding: 0 4px; border: 0; background: none; font-size: 15px; color: #444; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.s-rdv-lien:hover { color: #222; }
-.s-rdv-fini .s-rdv-date { background: var(--surface-2); color: #444; }
-.s-rdv-fini .s-rdv-date strong { color: #444; }
-.s-rdv-liste { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
-.s-rdv-liste li + li { padding-top: 20px; border-top: 1px solid var(--filet); }
 .s-champ { display: grid; gap: 6px; min-width: 0; }
 .s-champ[hidden], .s-pro .s-note[hidden] { display: none; }
 .s-champ label, .s-ou legend { font-size: 15px; font-weight: 600; }
@@ -272,9 +254,6 @@ button.s-diese:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 720px) {
   .s-outils { display: grid; grid-template-columns: 1fr 1fr; }
   .s-outils > :only-child { grid-column: 1 / -1; }
-  .s-rdv { grid-template-columns: 64px minmax(0, 1fr); gap: 14px 12px; }
-  .s-rdv-pied { grid-column: 1 / -1; }
-  .s-rdv-pied .btn { width: 100%; }
 }
 @media (max-width: 720px) {
   .gfi-pub:not(.gfi-travail) .gfi-actions:has(.gfi-garder) { gap: 4px 0; }

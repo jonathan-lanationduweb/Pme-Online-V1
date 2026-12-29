@@ -22,17 +22,12 @@
 .gfi-raccourcis svg { width: 18px; height: 18px; color: #555; flex: none; }
 .gfi-raccourcis .mono { margin-left: auto; font-size: 12px; }
 
-.gfi-cercles ul { display: grid; gap: 4px; margin-bottom: 10px; }
-.gfi-cercles a:not(.lien) { display: flex; align-items: center; gap: 10px; padding: 6px 10px; margin-inline: -10px; border-radius: var(--r-controle); text-decoration: none; font-size: 14px; line-height: 1.3; }
-.gfi-cercles a:not(.lien):hover { background: var(--glace-voile); }
 .gfi-nouveau { margin-left: auto; min-width: 22px; padding: 1px 6px; border-radius: 4px; background: #d4d4d4; color: #222; font-size: 12px; text-align: center; }
-.gfi-cercles .lien { font-size: 14px; }
 
 /* Logos carrés */
 .gfi-carre { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 4px; background: #e6e6e6; color: #222; font-size: 13px; font-weight: 700; flex: none; }
 .gfi-carre-amarante { background: #d4d4d4; }
 .gfi-carre-glace { background: #ececec; color: #222; }
-.gfi-cercles .gfi-carre { width: 32px; height: 32px; border-radius: 4px; font-size: 11px; }
 
 /* ---------- Centre ---------- */
 .gfi-centre { display: grid; gap: 20px; min-width: 0; }
@@ -157,7 +152,6 @@
   .gfi-app { padding-top: 16px; }
   .gfi-gauche, .gfi-droite { grid-template-columns: minmax(0, 1fr); }
   .gfi-guide { grid-column: auto; }
-  .gfi-cercles { display: none; }
   .gfi-moi-chiffres { grid-template-columns: repeat(3, 1fr); text-align: center; }
   .gfi-moi-chiffres div { display: grid; font-size: 12px; }
   .gfi-intentions { grid-template-columns: 1fr 1fr; }

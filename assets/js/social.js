@@ -6,7 +6,7 @@ window.PMESocial = (function () {
   var I = {
     croix: '<path d="M6 6l12 12M18 6 6 18"/>', retour: '<path d="m15 5-7 7 7 7"/>', coche: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     plus: '<path d="M12 5v14M5 12h14"/>', photo: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4.5 4"/>',
-    story: '<circle cx="12" cy="12" r="8.5" stroke-dasharray="4 3"/><path d="M12 8.5v7M8.5 12h7"/>', avion: '<path d="M20.5 3.5 10 14M20.5 3.5 14 20.5 10 14l-6.5-4z"/>',
+    avion: '<path d="M20.5 3.5 10 14M20.5 3.5 14 20.5 10 14l-6.5-4z"/>',
     signet: '<path d="M6.5 4h11v16.5L12 16.2l-5.5 4.3z"/>', lien: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     bulle: '<path d="M4 19.5 5.3 16A7.8 7.8 0 1 1 8.4 18.8z"/>', mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
     mallette: '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M3.5 12.5h17"/>', sondage: '<path d="M5 19V11M12 19V5M19 19v-5" stroke-width="2.5"/>', lieu: '<path d="M12 20.5s6.5-5.6 6.5-10.5a6.5 6.5 0 0 0-13 0c0 4.9 6.5 10.5 6.5 10.5z"/><circle cx="12" cy="10" r="2.3"/>', oeil: '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', ecran: '<rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9 20h6M12 16.5V20"/>', gens: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 18.5c.5-3 2.7-4.7 5.5-4.7s5 1.7 5.5 4.7M15.5 6a3 3 0 0 1 0 5.4M17 14.3c1.9.6 3.1 2 3.5 4.2"/>', agenda: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', points: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>'
@@ -102,7 +102,7 @@ window.PMESocial = (function () {
 
   /* ---------- Partager ---------- */
   var CONTACTS = {
-    entreprise: [['TV', 'Thomas Vasseur', 'Ébénisterie Vasseur'], ['HB', 'Hélène Bonnard', 'Fermetures Bonnard'], ['LP', 'Léa Perrin', 'Nettoyage Rhône'], ['BR', 'Artisans du bois', 'Cercle'], ['CV', 'Cabinet Vidal', 'Conseil'], ['G7', 'Dirigeants de Gerland', 'Cercle']],
+    entreprise: [['TV', 'Thomas Vasseur', 'Ébénisterie Vasseur'], ['HB', 'Hélène Bonnard', 'Fermetures Bonnard'], ['LP', 'Léa Perrin', 'Nettoyage Rhône'], ['CV', 'Cabinet Vidal', 'Conseil']],
     client: [['CM', 'Claire Morel', 'Atelier Morel'], ['HB', 'Hélène Bonnard', 'Fermetures Bonnard'], ['CV', 'Cabinet Vidal', 'Conseil']]
   };
   var fPar;
@@ -115,8 +115,7 @@ window.PMESocial = (function () {
         return '<li><button type="button" data-g="' + i + '" aria-pressed="false"><span class="s-avatar s-a' + i % 3 + '">' + g[0] + '<span class="s-ok">' + ic('coche') + '</span></span><strong>' + g[1] + '</strong><small>' + g[2] + '</small></button></li>';
       }).join('') + '</ul><p class="s-note" data-rien hidden>Aucun contact à ce nom.</p>' : '<p class="s-note">Pour envoyer à un contact, <a class="lien" href="connexion.html">connectez-vous</a>.</p>') +
       '</div><div class="s-pied"><form class="s-envoi" hidden><label class="sr" for="s-mot">Message</label><input class="saisie" id="s-mot" placeholder="Écrire un message…" autocomplete="off"><button class="btn btn-action" type="submit">Envoyer</button></form>' +
-      '<div class="s-voies">' + (o.story && type() ? '<button type="button" data-v="story"><span>' + ic('story') + '</span>Ma story</button>' : '') +
-      '<button type="button" data-v="lien"><span>' + ic('lien') + '</span>Copier le lien</button>' +
+      '<div class="s-voies">' + '<button type="button" data-v="lien"><span>' + ic('lien') + '</span>Copier le lien</button>' +
       '<a href="https://wa.me/?text=' + t + '%20' + u + '" target="_blank" rel="noopener"><span>' + ic('bulle') + '</span>WhatsApp</a>' +
       '<a href="mailto:?subject=' + t + '&amp;body=' + u + '"><span>' + ic('mail') + '</span>E-mail</a>' +
       '<a href="https://www.linkedin.com/sharing/share-offsite/?url=' + u + '" target="_blank" rel="noopener"><span>' + ic('mallette') + '</span>LinkedIn</a>' +
@@ -145,7 +144,7 @@ window.PMESocial = (function () {
       if (b.dataset.v === 'lien') {
         var ok = function () { fPar.close(); fini(); toast('Lien copié'); }, non = function () { window.prompt('Copiez ce lien :', url); };
         if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, non); else non();
-      } else if (b.dataset.v === 'story') { fPar.close(); fini(); o.story(); toast('Ajouté à votre story pour 24 h'); }
+      }
       else if (b.dataset.v === 'plus') navigator.share({ title: o.titre, url: url }).then(function () { fPar.close(); fini(); }, function () {});
       else { fPar.close(); fini(); }
     });
@@ -154,37 +153,35 @@ window.PMESocial = (function () {
 
   /* ---------- Publier : tout sur un seul écran ---------- */
   var conf = null, fPub, brouillon;
-  function vider() { brouillon = { mode: 'publication', imgs: [], filtre: '', texte: '', type: '', portee: 'Toutes les PME', lieu: null, opts: null, duree: '3 jours', cite: null }; }
+  function vider() { brouillon = { imgs: [], filtre: '', texte: '', type: '', portee: 'Toutes les PME', lieu: null, opts: null, duree: '3 jours', cite: null }; }
   vider();
   var FILTRES = [['Original', ''], ['Clair', 'brightness(1.12) contrast(.96)'], ['Chaud', 'sepia(.28) saturate(1.25)'], ['Froid', 'hue-rotate(-10deg) saturate(.85) brightness(1.05)'], ['Net', 'contrast(1.2) saturate(1.1)'], ['Noir et blanc', 'grayscale(1) contrast(1.08)']];
   var DIESES = ['devis', 'chantier', 'recrutement', 'soustraitance', 'fournisseur', 'artisanat', 'partenariat', 'formation', 'gestion', 'facturationelectronique', 'emploi', 'livraison', 'renovation', 'evenement'];
-  var MAX = 5, PORTEES = ['Toutes les PME', 'Mes relations', 'Entreprises à 30 km', 'Mes cercles'];
+  var MAX = 5, PORTEES = ['Toutes les PME', 'Mes relations', 'Entreprises à 30 km'];
   function creer(mode, genre, cite) {
     if (badge()) return;
-    if (genre === 'rdv' || mode === 'rdv') { PMERdv.proposer(); return; }
     if (garde() || !conf) return;
     fPub = fPub || fenetre('s-publier', 'Créer une publication');
-    var b = brouillon; b.mode = mode === 'story' ? 'story' : 'publication'; b.cite = cite || null;
-    if (b.mode === 'story' || cite) b.opts = null;
+    var b = brouillon; b.cite = cite || null;
+    if (cite) b.opts = null;
     else if (mode === 'sondage') b.opts = b.opts || ['', ''];
     else if (b.opts && !b.opts.join('').trim()) b.opts = null;
     if (genre || !b.type) b.type = genre || conf.types[0][0];
     ecran(); fPub.ouvrir();
-    var c = fPub.querySelector('#s-texte'); if (b.mode !== 'story') c.focus();
+    var c = fPub.querySelector('#s-texte'); c.focus();
   }
   function ecran() {
-    var b = brouillon, st = b.mode === 'story', k = PME.comptes[type()] || {};
-    if (st) b.imgs = b.imgs.slice(0, 1);
+    var b = brouillon, k = PME.comptes[type()] || {};
     fPub.innerHTML = '<header class="s-tete s-tete-pub"><button type="button" class="s-rond" data-fermer aria-label="Fermer">' + ic('croix') + '</button><h2></h2><button type="submit" form="s-form" class="btn btn-action s-envoyer">Publier</button></header>' +
       '<form class="s-forme" id="s-form"><div class="s-corps">' + (b.cite ? citation(b.cite) : '') +
       '<div class="s-auteur"><span class="s-avatar s-avatar-mini s-a2" aria-hidden="true">' + ech(k.ini || 'V') + '</span><p><strong>' + ech(k.nom || 'Vous') + '</strong>' +
-      (st ? '<span class="s-note">Visible pendant 24 h</span>' : '<label class="s-portee"><span class="sr">Visible par</span>' + ic('oeil') + '<select id="s-portee">' + PORTEES.map(function (p) { return '<option' + (p === b.portee ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></label>') + '</p></div>' +
-      '<label class="sr" for="s-texte">Votre texte</label><textarea id="s-texte" class="s-texte" rows="' + (st ? 2 : 4) + '" maxlength="1000"></textarea><p class="s-erreur" role="alert"></p>' +
+      ('<label class="s-portee"><span class="sr">Visible par</span>' + ic('oeil') + '<select id="s-portee">' + PORTEES.map(function (p) { return '<option' + (p === b.portee ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></label>') + '</p></div>' +
+      '<label class="sr" for="s-texte">Votre texte</label><textarea id="s-texte" class="s-texte" rows="' + 4 + '" maxlength="1000"></textarea><p class="s-erreur" role="alert"></p>' +
       '<div class="s-photos"></div><div class="s-zone-sondage"></div><div class="s-zone-lieu"></div>' +
-      '<div class="s-outils"><label>' + ic('photo') + '<span>Photo</span><input type="file" accept="image/*"' + (st ? '' : ' multiple') + '></label>' +
-      (st ? '' : (b.cite ? '' : '<button type="button" data-outil="sondage">' + ic('sondage') + '<span>Sondage</span></button>') + '<button type="button" data-outil="lieu">' + ic('lieu') + '<span>Lieu</span></button>' + (b.cite ? '' : '<button type="button" data-outil="rdv">' + ic('agenda') + '<span>Rendez-vous</span></button>')) + '</div>' +
-      (st ? '' : '<div class="s-dieses" role="group" aria-label="Ajouter un hashtag"></div>') +
-      (st || b.cite ? '' : '<fieldset class="s-types"><legend>C\'est…</legend>' + conf.types.map(function (x) { return '<label><input type="radio" name="s-type" value="' + x[0] + '"' + (x[0] === b.type ? ' checked' : '') + '><span>' + x[1] + '</span></label>'; }).join('') + '</fieldset>') +
+      '<div class="s-outils"><label>' + ic('photo') + '<span>Photo</span><input type="file" accept="image/*"' + ' multiple></label>' +
+      ((b.cite ? '' : '<button type="button" data-outil="sondage">' + ic('sondage') + '<span>Sondage</span></button>') + '<button type="button" data-outil="lieu">' + ic('lieu') + '<span>Lieu</span></button>') + '</div>' +
+      '<div class="s-dieses" role="group" aria-label="Ajouter un hashtag"></div>' +
+      (b.cite ? '' : '<fieldset class="s-types"><legend>C\'est…</legend>' + conf.types.map(function (x) { return '<label><input type="radio" name="s-type" value="' + x[0] + '"' + (x[0] === b.type ? ' checked' : '') + '><span>' + x[1] + '</span></label>'; }).join('') + '</fieldset>') +
       '</div></form>';
     var $ = function (s) { return fPub.querySelector(s); }, tx = $('#s-texte'), f = $('form'), zd = $('.s-dieses'), zs = $('.s-zone-sondage'), zp = $('.s-photos'), zl = $('.s-zone-lieu');
     tx.value = b.texte;
@@ -218,14 +215,14 @@ window.PMESocial = (function () {
     $('.s-outils input').addEventListener('change', function () {
       var l = [].filter.call(this.files, function (x) { return /^image\//.test(x.type); }).map(function (x) { return URL.createObjectURL(x); }); this.value = '';
       if (!l.length) return;
-      if (!st && b.imgs.length + l.length > MAX) toast(MAX + ' photos au maximum');
-      b.imgs = st ? [l[0]] : b.imgs.concat(l).slice(0, MAX); erreur(''); photos();
+      if (b.imgs.length + l.length > MAX) toast(MAX + ' photos au maximum');
+      b.imgs = b.imgs.concat(l).slice(0, MAX); erreur(''); photos();
     });
     function sondage(viser) {
       var o = b.opts, bo = $('[data-outil="sondage"]'), ty = $('.s-types');
       if (bo) bo.setAttribute('aria-pressed', !!o); if (ty) ty.hidden = !!o;
-      $('h2').textContent = b.cite ? 'Ma réponse' : st ? 'Story' : o ? 'Sondage' : 'Publication';
-      tx.placeholder = st ? 'Ajouter un texte' : b.cite ? 'Expliquez votre choix' : o ? 'Posez votre question' : 'Quoi de neuf dans votre entreprise ?';
+      $('h2').textContent = b.cite ? 'Ma réponse' : o ? 'Sondage' : 'Publication';
+      tx.placeholder = b.cite ? 'Expliquez votre choix' : o ? 'Posez votre question' : 'Quoi de neuf dans votre entreprise ?';
       zs.innerHTML = !o ? '' : '<fieldset class="s-bloc-sondage"><legend>Réponses possibles</legend>' + o.map(function (v, i) {
         return '<p class="s-choix"><label class="sr" for="s-o' + i + '">Réponse ' + (i + 1) + '</label><input class="saisie" id="s-o' + i + '" maxlength="40" autocomplete="off" placeholder="Réponse ' + (i + 1) + '" value="' + ech(v) + '">' + (o.length > 2 ? '<button type="button" class="s-rond" data-retirer="' + i + '" aria-label="Retirer la réponse ' + (i + 1) + '">' + ic('croix') + '</button>' : '') + '</p>';
       }).join('') + '<p class="s-sondage-bas">' + (o.length < 4 ? '<button type="button" class="s-ajout" data-ajouter>' + ic('plus') + 'Ajouter une réponse</button>' : '') +
@@ -238,13 +235,12 @@ window.PMESocial = (function () {
     });
     function lieu(viser) {
       var bo = $('[data-outil="lieu"]'); if (bo) bo.setAttribute('aria-pressed', b.lieu != null);
-      zl.innerHTML = b.lieu == null || st ? '' : '<label class="s-lieu">' + ic('lieu') + '<span class="sr">Lieu</span><input class="saisie" id="s-lieu" maxlength="40" autocomplete="off" placeholder="Ville ou adresse" value="' + ech(b.lieu) + '"></label>';
+      zl.innerHTML = b.lieu == null ? '' : '<label class="s-lieu">' + ic('lieu') + '<span class="sr">Lieu</span><input class="saisie" id="s-lieu" maxlength="40" autocomplete="off" placeholder="Ville ou adresse" value="' + ech(b.lieu) + '"></label>';
       if (viser && b.lieu != null) $('#s-lieu').focus();
     }
     fPub.querySelectorAll('[data-outil]').forEach(function (x) {
       x.addEventListener('click', function () {
         noter(); erreur('');
-        if (x.dataset.outil === 'rdv') { fPub.close(); PMERdv.proposer(b.texte.trim()); return; }
         if (x.dataset.outil === 'lieu') { b.lieu = b.lieu == null ? '' : null; lieu(true); }
         else { b.opts = b.opts ? null : ['', '']; sondage(tx.value.trim() ? 0 : null); if (!tx.value.trim()) tx.focus(); }
       });
@@ -264,7 +260,6 @@ window.PMESocial = (function () {
       var p = { type: b.type, texte: t, imgs: b.imgs.slice(), img: b.imgs[0] || '', filtre: b.filtre, portee: b.portee, lieu: (b.lieu || '').trim(), opts: o, duree: b.duree, cite: b.cite };
       p.lib = o ? 'Sondage' : b.cite ? 'Réponse à un sondage' : (conf.types.filter(function (x) { return x[0] === p.type; })[0] || conf.types[0])[1];
       vider(); fPub.close();
-      if (st) { (conf.story || function () {})(p); toast('Votre story est en ligne pour 24 h'); return; }
       var art = conf.publie(p);
       toast(o ? 'Votre sondage est en ligne' : p.cite ? 'Votre réponse est en ligne' : 'Votre publication est en ligne'); if (art) { suivrePhotos(art); setTimeout(function () { art.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80); }
     });
@@ -344,7 +339,7 @@ window.PMESocial = (function () {
   }
   function citation(c) { return '<div class="s-cite"><p>Sondage de <strong>' + ech(c.nom) + '</strong></p><p class="s-cite-q">' + ech(c.question) + '</p><p class="s-cite-r">' + ic('coche') + ech(c.reponse) + '</p></div>'; }
   function blocHtml(p) {
-    return (p.rdv ? '<div data-rdv="' + p.rdv + '"></div>' : '') + (p.cite ? citation(p.cite) : '') + (p.opts ? '<div class="s-sondage" role="group" aria-label="Réponses du sondage">' + p.opts.map(function (o) { return '<button type="button" aria-pressed="false"><span class="s-opt"><span>' + ech(o) + '</span><span class="mono s-pc"></span></span><span class="s-jauge"><i></i></span></button>'; }).join('') + '</div><p class="s-note"><span class="mono" data-votes>0</span> vote · se termine dans ' + ech(p.duree) + '</p>' : '') +
+    return (p.cite ? citation(p.cite) : '') + (p.opts ? '<div class="s-sondage" role="group" aria-label="Réponses du sondage">' + p.opts.map(function (o) { return '<button type="button" aria-pressed="false"><span class="s-opt"><span>' + ech(o) + '</span><span class="mono s-pc"></span></span><span class="s-jauge"><i></i></span></button>'; }).join('') + '</div><p class="s-note"><span class="mono" data-votes>0</span> vote · se termine dans ' + ech(p.duree) + '</p>' : '') +
       (p.lieu ? '<p class="s-note s-lieu-pub">' + ic('lieu') + ech(p.lieu) + '</p>' : '');
   }
   document.addEventListener('click', function (e) {

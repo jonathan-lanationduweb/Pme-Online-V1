@@ -14,8 +14,7 @@
     const fin = $('.gar-partage'), txt = $('.gar-texte');
     while (txt.firstElementChild !== fin) txt.firstElementChild.remove();
     fin.insertAdjacentHTML('beforebegin', f.parties.map(([t, h], i) => `<h2 id="p${i + 1}">${t}</h2>${h}`).join(''));
-    $('.gar-lies-grille').innerHTML = f.lies.map(id => `<a href="${lien(id)}"><span class="gar-lies-type">${F[id].type} · ${F[id].rub}</span><span class="gar-lies-nom">${F[id].titre}</span><span class="mono">${F[id].min} min</span></a>`).join('')
-      + `<a href="cours.html?c=${f.cours[0]}"><span class="gar-lies-type">Cours de l'Académie</span><span class="gar-lies-nom">${f.cours[1]}</span><span class="mono">${f.cours[2]}</span></a>`;
+    $('.gar-lies-grille').innerHTML = f.lies.map(id => `<a href="${lien(id)}"><span class="gar-lies-type">${F[id].type} · ${F[id].rub}</span><span class="gar-lies-nom">${F[id].titre}</span><span class="mono">${F[id].min} min</span></a>`).join('');
     if (/^#p\d$/.test(location.hash) && $(location.hash)) $(location.hash).scrollIntoView();
   }
   const barre = document.getElementById('gar-lecture'), texte = document.querySelector('.gar-texte');

@@ -42,7 +42,7 @@
   /* Publier, enregistrer, partager, commenter */
   var flux = document.querySelector('.gfi-flux'), S = window.PMESocial, compte = PME.comptes[PME.type()] || {};
   function fiche(p) {
-    var h = p.querySelector('.gfi-pub-titre, .s-rdv-titre') || p.querySelector('p:not(.gfi-meta):not(.gfi-type)'), im = p.querySelector('.gfi-photo'), a = p.querySelector('.gfi-auteur'), c = p.querySelector('.gfi-carre, .avatar');
+    var h = p.querySelector('.gfi-pub-titre') || p.querySelector('p:not(.gfi-meta):not(.gfi-type)'), im = p.querySelector('.gfi-photo'), a = p.querySelector('.gfi-auteur'), c = p.querySelector('.gfi-carre, .avatar');
     return { id: 'fil-' + p.id, titre: h ? h.textContent.trim().slice(0, 120) : 'Publication', sous: a ? a.textContent : 'PME-Online', ini: c ? c.textContent.trim() : 'PO', img: im ? im.getAttribute('src') : '', url: 'fil.html#' + p.id, tmp: !!p.dataset.moi };
   }
   function equiper(p) {

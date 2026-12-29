@@ -19,10 +19,9 @@
         { id: "n2", txt: "<strong>Hélène Bonnard</strong> a accepté votre invitation", quand: "il y a 1 h", lien: "reseau.html", ic: "i-coche", nonlu: true },
         { id: "n3", txt: "L'appel d'offres <strong>Agencement de 3 boutiques</strong> se termine dans 3 jours", quand: "il y a 3 h", lien: "appel-d-offres.html", ic: "i-horloge", nonlu: true },
         { id: "n4", txt: "<strong>Thomas Vasseur</strong> a répondu à votre sujet du forum", quand: "hier", lien: "sujet.html", ic: "i-bulle", nonlu: true },
-        { id: "n5", txt: "Votre badge bleu est à renouveler dans 30 jours", quand: "hier", lien: "verification.html", ic: "i-sceau", nonlu: true },
-        { id: "n6", txt: "Cercle <strong>Artisans Lyon 7e</strong> : l'achat groupé atteint 7 sur 10", quand: "lundi", lien: "cercle.html", ic: "i-grille" }
+        { id: "n5", txt: "Votre badge bleu est à renouveler dans 30 jours", quand: "hier", lien: "verification.html", ic: "i-sceau", nonlu: true }
       ],
-      menu: [["profil.html", "Mon profil entreprise"], ["entreprise.html", "Voir ma fiche publique"], ["verification.html", "Vérification et badge"], ["mes-devis.html", "Mes devis"], ["reseau.html#rendez-vous", "Mes rendez-vous"], ["reseau.html#enregistres", "Mes enregistrements"], ["parametres.html", "Paramètres"]]
+      menu: [["profil.html", "Mon profil entreprise"], ["entreprise.html", "Voir ma fiche publique"], ["verification.html", "Vérification et badge"], ["mes-devis.html", "Mes devis"], ["reseau.html#enregistres", "Mes enregistrements"], ["parametres.html", "Paramètres"]]
     },
     client: {
       ini: "JR", nom: "Julien Roux", role: "Compte client", type: "Acheteur", accueil: "opportunites.html",
@@ -36,7 +35,7 @@
         { id: "n3", txt: "Votre appel d'offres <strong>AO-0121</strong> a reçu 2 réponses", quand: "hier", lien: "appel-d-offres.html", ic: "i-mallette", nonlu: true },
         { id: "n4", txt: "Nouvelle fiche du guide : <strong>comparer trois devis</strong>", quand: "lundi", lien: "article.html", ic: "i-annuaire" }
       ],
-      menu: [["mes-devis.html", "Mes demandes de devis"], ["reseau.html#rendez-vous", "Mes rendez-vous"], ["reseau.html#enregistres", "Mes enregistrements"], ["appels-d-offres.html", "Mes appels d'offres"], ["parametres.html", "Paramètres"], ["inscription.html", "Ajouter mon entreprise"]]
+      menu: [["mes-devis.html", "Mes demandes de devis"], ["reseau.html#enregistres", "Mes enregistrements"], ["appels-d-offres.html", "Mes appels d'offres"], ["parametres.html", "Paramètres"], ["inscription.html", "Ajouter mon entreprise"]]
     }
   };
 
@@ -75,8 +74,8 @@
       : { texte: "Votre vérification est en cours : comptez 2 à 5 jours ouvrés. En attendant, vous pouvez tout lire et demander des devis.", lib: "Suivre ma vérification", lien: chemin("verification.html") };
   }
   function reserver() {
-    var s = compte ? sansBadge() : { texte: "Connectez-vous pour écrire au cercle.", lib: "Se connecter", lien: chemin("connexion.html") + "?retour=cercle.html" }; if (!s) return;
-    document.querySelectorAll(compte ? ".s-barre, .gns-scinde, .gs-repondre-cadre, .gaod-depli, .gce-ecrire" : ".gce-ecrire").forEach(function (el) {
+    var s = sansBadge(); if (!s) return;
+    document.querySelectorAll(".s-barre, .gns-scinde, .gs-repondre-cadre, .gaod-depli").forEach(function (el) {
       var n = document.createElement("div");
       n.className = "badge-requis";
       n.innerHTML = '<p><strong>Réservé aux entreprises vérifiées.</strong> ' + s.texte + '</p><a class="btn btn-contour btn-petit" href="' + s.lien + '">' + s.lib + "</a>";
@@ -86,10 +85,10 @@
 
   var RUBRIQUES = {
     annuaire: ["annuaire.html", "entreprise.html"],
-    reseau: ["reseau.html", "cercles.html", "cercle.html"],
+    reseau: ["reseau.html"],
     forum: ["forum.html", "sujet.html", "nouveau-sujet.html"],
     opportunites: ["opportunites.html", "devis.html", "mes-devis.html", "publier.html", "appels-d-offres.html", "appel-d-offres.html"],
-    ressources: ["ressources.html", "guide.html", "article.html", "academie.html", "cours.html", "blog.html"]
+    ressources: ["ressources.html", "guide.html", "article.html"]
   };
   function rubrique(r) { return RUBRIQUES[r].indexOf(page) > -1; }
   function cur(r) { return rubrique(r) ? ' aria-current="page"' : ""; }
@@ -100,7 +99,7 @@
       liens.map(function (l) { return '<a href="' + l[0] + '"' + (l[0] === page ? ' aria-current="page"' : "") + ">" + l[1] + (l[2] ? "<small>" + l[2] + "</small>" : "") + "</a>"; }).join("") + "</div></details>";
   }
   var OPPS = [["opportunites.html", "Vue d'ensemble", "Devis et appels d'offres en un coup d'œil"], ["devis.html", "Demander un devis"], ["mes-devis.html", "Mes devis"], ["appels-d-offres.html", "Appels d'offres"], ["publier.html", "Publier un appel d'offres"]];
-  var RESS = [["ressources.html", "Vue d'ensemble", "Tout le guide et l'académie par besoin"], ["guide.html", "Guide PME", "Articles et tutoriels pour créer et gérer"], ["academie.html", "Académie", "Formations, bientôt"], ["blog.html", "Blog", "Actualités et conseils pour les PME"]];
+  var RESS = [["ressources.html", "Vue d'ensemble", "Fiches, modèles et réponses du forum"], ["guide.html", "Guide PME", "Articles et tutoriels pour créer et gérer"]];
 
   function nav() {
     var h = '<a href="annuaire.html"' + cur("annuaire") + ">Annuaire</a>";
@@ -168,7 +167,7 @@
     liens.push(["reseau.html", "Réseau"]);
     liens.push(["forum.html", "Forum"]);
     liens.push(["opportunites.html", "Opportunités"], ["appels-d-offres.html", "Appels d'offres"]);
-    liens.push(["ressources.html", "Ressources"], ["guide.html", "Guide PME"], ["academie.html", "Académie"], ["blog.html", "Blog"]);
+    liens.push(["ressources.html", "Ressources"], ["guide.html", "Guide PME"]);
     liens.push(["faq.html", "Questions fréquentes"]);
     /* Uniquement les pages du site : compte, messages, connexion et inscription sont en haut */
     var h = liens.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + "</a>"; }).join("");
@@ -257,13 +256,6 @@
     document.querySelectorAll("[data-texte-connecte]").forEach(function (el) { el.textContent = el.getAttribute("data-texte-connecte") + compte.nom + "."; });
     document.querySelectorAll('main a[href$="connexion.html"], main a[href*="connexion.html?"]').forEach(function (a) {
       var t = a.textContent.trim();
-      if (/^(Commencer|Reprendre)/.test(t)) {
-        a.setAttribute("href", "#plan");
-        a.addEventListener("click", function () {
-          if (/^Commencer/.test(t)) { a.textContent = "En cours · leçon 1"; a.classList.add("btn-action"); a.classList.remove("btn-contour"); }
-        });
-        return;
-      }
       a.setAttribute("href", "#");
       a.setAttribute("role", "button");
       a.setAttribute("aria-pressed", "false");

@@ -5,10 +5,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réseau · PME-Online · V1 sans graphisme</title>
-<link rel="stylesheet" href="../assets/css/socle.css?v=2">
-<link rel="stylesheet" href="../assets/css/social.css?v=2">
-<link rel="stylesheet" href="../assets/css/pages/reseau.css?v=2">
-<link rel="stylesheet" href="../assets/css/sans-graphisme.css?v=2">
+<link rel="stylesheet" href="../assets/css/socle.css?v=3">
+<link rel="stylesheet" href="../assets/css/social.css?v=3">
+<link rel="stylesheet" href="../assets/css/pages/reseau.css?v=3">
+<link rel="stylesheet" href="../assets/css/sans-graphisme.css?v=3">
 </head>
 <body class="membre">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -44,8 +44,8 @@
   <symbol id="i-drapeau" viewBox="0 0 16 16"><path d="M3.5 14.5V2.5h8l-1.5 3 1.5 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
 </svg>
 <header class="entete" id="entete"><div class="conteneur"><a class="logo" href="../index.html"><svg class="sceau"><use href="#i-sceau"/></svg>PME-Online</a></div></header>
-<script src="../assets/js/socle.js?v=2"></script>
-<script src="../assets/js/interrupteur.js?v=2"></script>
+<script src="../assets/js/socle.js?v=3"></script>
+<script src="../assets/js/interrupteur.js?v=3"></script>
 
 <main id="contenu" class="gr-page" data-vue="actualites">
   <!-- Bandeau sombre compact -->
@@ -72,7 +72,6 @@
         <li><img src="../assets/images/photo.svg" width="1024" height="1280" alt="Pains de campagne sur des étagères en bois"><span>Boulangerie Fournier <span class="mono">0,6 km</span></span></li>
         <li><img src="../assets/images/photo.svg" width="1536" height="864" alt="Entrepôt avec palettes et chariot élévateur"><span>Transports Rhodaniens <span class="mono">11 km</span></span></li>
         <li><img src="../assets/images/photo.svg" width="1536" height="1024" alt="Plateau de bureaux avec cloisons en chêne et verre"><span>Bois &amp; Volumes <span class="mono">4,2 km</span></span></li>
-        <li><img src="../assets/images/photo.svg" width="1536" height="1024" alt="Table de petit-déjeuner face au port fluvial"><span>Dirigeants de Gerland <span>cercle</span></span></li>
       </ul>
       <div class="gr-onglets" role="tablist" aria-label="Sections du réseau">
         <button type="button" role="tab" id="gr-o-actualites" aria-controls="gr-p-actualites" aria-selected="true" data-vue="actualites">Actualités</button>
@@ -93,31 +92,10 @@
       <!-- ============ Actualités ============ -->
       <section class="gr-panneau" id="gr-p-actualites" role="tabpanel" aria-labelledby="gr-o-actualites">
         <h2 class="sr">Actualités du réseau</h2>
-        <div class="gr-stories" aria-label="Vitrines des entreprises"><button class="gr-defil gr-defil-g" type="button" aria-label="Vitrines précédentes" hidden><svg><use href="#i-gauche"/></svg></button><button class="gr-defil gr-defil-d" type="button" aria-label="Vitrines suivantes"><svg><use href="#i-droite"/></svg></button>
-          <ul class="gr-stories-liste">
-            <li class="gr-m"><button class="gr-story gr-story-moi" type="button" id="gr-story-moi"><span class="gr-rond"><svg width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="gr-story-nom">Votre story</span></button></li>
-            <li><a class="gr-story" data-story="0" href="entreprise.html"><span class="gr-rond gr-neuf"><span class="gr-ini">BQ</span></span><span class="gr-story-nom">Brasserie du Quai</span></a></li>
-            <li><a class="gr-story" data-story="1" href="entreprise.html"><span class="gr-rond gr-neuf"><span class="gr-ini gr-ini-a">TV</span></span><span class="gr-story-nom">Transports Vasseur</span></a></li>
-            <li><a class="gr-story" data-story="2" href="entreprise.html"><span class="gr-rond gr-neuf"><span class="gr-ini gr-ini-g">NG</span></span><span class="gr-story-nom">Numérique Garonne</span></a></li>
-            <li><a class="gr-story" data-story="3" href="entreprise.html"><span class="gr-rond gr-neuf"><span class="gr-ini">DR</span></span><span class="gr-story-nom">Imprimerie des Deux Rives</span></a></li>
-            <li><a class="gr-story" data-story="4" href="entreprise.html"><span class="gr-rond"><span class="gr-ini gr-ini-a">MD</span></span><span class="gr-story-nom">Maison Duval</span></a></li>
-            <li><a class="gr-story" data-story="5" href="entreprise.html"><span class="gr-rond"><span class="gr-ini">BA</span></span><span class="gr-story-nom">Bureau d'études Aubrac</span></a></li>
-            <li><a class="gr-story" data-story="6" href="entreprise.html"><span class="gr-rond"><span class="gr-ini gr-ini-g">EM</span></span><span class="gr-story-nom">Électricité Marchand</span></a></li>
-            <li><a class="gr-story" data-story="7" href="entreprise.html"><span class="gr-rond"><span class="gr-ini gr-ini-a">DU</span></span><span class="gr-story-nom">Métallerie Duclos</span></a></li>
-            <li><a class="gr-story" data-story="8" href="entreprise.html"><span class="gr-rond"><span class="gr-ini">FB</span></span><span class="gr-story-nom">Fermetures Bonnard</span></a></li>
-            <li><a class="gr-story" data-story="9" href="entreprise.html"><span class="gr-rond"><span class="gr-ini gr-ini-a">AM</span></span><span class="gr-story-nom">Atelier Morel</span></a></li>
-            <li><a class="gr-story" data-story="10" href="entreprise.html"><span class="gr-rond"><span class="gr-ini gr-ini-g">PB</span></span><span class="gr-story-nom">Pharmacie des Brotteaux</span></a></li>
-            <li><a class="gr-story" data-story="11" href="entreprise.html"><span class="gr-rond"><span class="gr-ini">SC</span></span><span class="gr-story-nom">BTP Saône Construction</span></a></li>
-            <li><a class="gr-story" data-story="12" href="entreprise.html"><span class="gr-rond"><span class="gr-ini gr-ini-a">MF</span></span><span class="gr-story-nom">Maison Ferrand</span></a></li>
-            <li><a class="gr-story" data-story="13" href="entreprise.html"><span class="gr-rond"><span class="gr-ini gr-ini-g">GL</span></span><span class="gr-story-nom">Garage du Lac</span></a></li>
-          </ul>
-        </div>
-
         <section class="s-barre gr-m" id="publier" aria-label="Créer une publication">
           <button class="s-quoi" type="button" data-creer="publication"><span class="avatar" aria-hidden="true">CM</span><span>Quoi de neuf dans votre entreprise ?</span></button>
           <div class="s-barre-act s-barre-4">
             <button class="btn btn-action" type="button" data-creer="publication"><svg width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg>Créer une publication</button>
-            <button class="btn btn-glace" type="button" data-creer="story">Story 24 h</button>
             <button class="btn btn-glace" type="button" data-creer="sondage">Faire un sondage</button>
             <a class="btn btn-contour" href="devis.html">Demander un devis</a>
           </div>
@@ -312,7 +290,7 @@
           <ul class="gr-inv-liste">
             <li class="gr-inv" data-inv="tv">
               <div class="gr-qui"><span class="avatar">TV</span><span><strong><a href="entreprise.html">Thomas Vasseur</a></strong><span class="gr-meta">Gérant, Ébénisterie Vasseur <svg class="sceau" aria-label="vérifiée"><use href="#i-sceau"/></svg></span></span></div>
-              <p class="gr-mot">« On s'est croisés au cercle du bois. J'aimerais vous proposer notre plaqueuse de chants le samedi. »</p>
+              <p class="gr-mot">« On s'est croisés au salon du bois. J'aimerais vous proposer notre plaqueuse de chants le samedi. »</p>
               <p class="gr-meta"><span class="mono">5</span> relations en commun · <span class="mono">1,4 km</span></p>
               <div class="gr-duo"><button class="btn btn-action btn-petit" type="button" data-rep="acceptée">Accepter</button><button class="btn btn-contour btn-petit" type="button" data-rep="ignorée">Ignorer</button></div>
             </li>
@@ -464,15 +442,6 @@
         <button class="gr-lien" type="button" data-aller="suggestions">Toutes les suggestions</button>
       </section>
 
-      <section class="gr-r gr-r-cercles sur-sombre gr-m" aria-labelledby="gr-t-rcer">
-        <div class="gr-r-tete"><h2 class="gr-r-titre" id="gr-t-rcer">Mes cercles</h2></div>
-        <ul>
-          <li><a href="cercle.html"><strong>Artisans du bois du Rhône</strong><span><span class="mono">86</span> membres · achat groupé J-6</span></a></li>
-          <li><a href="cercle.html"><strong>Dirigeants de Gerland</strong><span><span class="mono">142</span> membres · rendez-vous le <span class="mono">13/01</span></span></a></li>
-          <li><a href="cercle.html"><strong>Exporter depuis Lyon</strong><span><span class="mono">57</span> membres</span></a></li>
-        </ul>
-        <a class="btn btn-clair btn-petit" href="cercles.html">Découvrir des cercles</a>
-      </section>
       <p class="fictif">Données fictives.</p>
     </aside>
   </div>
@@ -485,26 +454,14 @@
       <p style="margin-top:12px;max-width:34ch">Le réseau gratuit des PME françaises : annuaire vérifié, forum, devis et appels d'offres.</p>
     </div>
     <div><h2>Plateforme</h2><ul><li><a href="annuaire.html">Annuaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="reseau.html">Réseau</a></li><li><a href="forum.html">Forum</a></li><li><a href="appels-d-offres.html">Appels d'offres</a></li><li><a href="devis.html">Demander un devis</a></li></ul></div>
-    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="academie.html">Académie</a></li><li><a href="blog.html">Blog</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
+    <div><h2>Ressources</h2><ul><li><a href="ressources.html">Toutes les ressources</a></li><li><a href="guide.html">Guide PME</a></li><li><a href="verification.html">Le badge bleu</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div>
     <div><h2>Cadre</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions.html">Conditions d'utilisation</a></li><li><a href="confidentialite.html">Confidentialité et cookies</a></li><li><a href="signaler.html">Signaler un contenu</a></li></ul></div>
     <p class="bas"><span>PME-Online · maquette v5 du 23/12/2026</span><span>Entreprises, chiffres et justificatifs fictifs · Site conçu par <a href="https://lanationduweb.fr" rel="noopener">La Nation du Web</a></span></p>
   </div>
 </footer>
 
-<div class="gr-lecteur" id="gr-lecteur" hidden role="dialog" aria-modal="true" aria-label="Story">
-  <div class="gr-lec-cadre">
-    <div class="gr-lec-barres" id="gr-lec-barres"></div>
-    <header class="gr-lec-tete"><span class="gr-logo" id="gr-lec-logo"></span><div><a class="gr-nom" id="gr-lec-nom" href="entreprise.html"></a><span class="gr-meta" id="gr-lec-meta"></span></div><button type="button" class="gr-lec-x" id="gr-lec-x" aria-label="Fermer"><svg><use href="#i-croix"/></svg></button></header>
-    <img class="gr-lec-img" id="gr-lec-img" alt="">
-    <p class="gr-lec-texte" id="gr-lec-texte"></p>
-    <button type="button" class="gr-lec-zone gr-lec-prec" aria-label="Story précédente"></button>
-    <button type="button" class="gr-lec-zone gr-lec-suiv" aria-label="Story suivante"></button>
-    <form class="gr-lec-rep" id="gr-lec-rep"><label class="sr" for="gr-lec-q">Répondre en message</label><input id="gr-lec-q" autocomplete="off" placeholder="Répondre en message privé"><button type="button" data-lec="utile" aria-pressed="false" aria-label="Utile"><svg><use href="#i-pouce"/></svg></button><button type="submit" aria-label="Envoyer"><svg><use href="#i-envoi"/></svg></button></form>
-  </div>
-</div>
-<script src="../assets/js/commentaires.js?v=2"></script>
-<script src="../assets/js/social.js?v=2"></script>
-<script src="../assets/js/rdv.js?v=2"></script>
-<script src="../assets/js/pages/reseau.js?v=2"></script>
+<script src="../assets/js/commentaires.js?v=3"></script>
+<script src="../assets/js/social.js?v=3"></script>
+<script src="../assets/js/pages/reseau.js?v=3"></script>
 </body>
 </html>

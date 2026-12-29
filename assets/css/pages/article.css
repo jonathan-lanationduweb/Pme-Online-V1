@@ -61,7 +61,7 @@ button.gar-act { border: 0; background: none; font: inherit; font-weight: 500; t
 /* Liés */
 .gar-lies { margin-top: 88px; padding: 56px 0; background: var(--surface); }
 .gar-lies-titre { font-family: var(--titre); letter-spacing: -.02em; font-weight: 600; font-size: 32px; margin-bottom: 24px; }
-.gar-lies-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.gar-lies-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .gar-lies-grille a { display: grid; gap: 8px; align-content: start; padding: 20px; border-radius: var(--r-carte); background: #ffffff; border: 1px solid var(--filet); text-decoration: none; transition: border-color .2s var(--courbe); }
 .gar-lies-grille a:hover { border-color: #222; }
 .gar-lies-type { font-size: 13px; font-weight: 600; color: #222; }
