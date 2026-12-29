@@ -66,6 +66,24 @@
     }
   } catch (e) {}
 
+  /* Publier, commenter et répondre demandent le badge bleu. Connecté sans badge (compte client, ou entreprise
+     en cours de vérification) : on explique pourquoi et quoi faire. null pour une entreprise vérifiée ou un visiteur. */
+  function sansBadge() {
+    if (!compte || compte.type === "Entreprise vérifiée") return null;
+    return type === "client"
+      ? { texte: "Avec un compte client, vous pouvez tout lire, demander des devis et écrire aux entreprises.", lib: "Ajouter mon entreprise", lien: chemin("inscription.html") }
+      : { texte: "Votre vérification est en cours : comptez 2 à 5 jours ouvrés. En attendant, vous pouvez tout lire et demander des devis.", lib: "Suivre ma vérification", lien: chemin("verification.html") };
+  }
+  function reserver() {
+    var s = compte ? sansBadge() : { texte: "Connectez-vous pour écrire au cercle.", lib: "Se connecter", lien: chemin("connexion.html") + "?retour=cercle.html" }; if (!s) return;
+    document.querySelectorAll(compte ? ".s-barre, .gns-scinde, .gs-repondre-cadre, .gaod-depli, .gce-ecrire" : ".gce-ecrire").forEach(function (el) {
+      var n = document.createElement("div");
+      n.className = "badge-requis";
+      n.innerHTML = '<p><strong>Réservé aux entreprises vérifiées.</strong> ' + s.texte + '</p><a class="btn btn-contour btn-petit" href="' + s.lien + '">' + s.lib + "</a>";
+      el.before(n);
+    });
+  }
+
   var RUBRIQUES = {
     annuaire: ["annuaire.html", "entreprise.html"],
     reseau: ["reseau.html", "cercles.html", "cercle.html"],
@@ -212,7 +230,7 @@
       if (!window.__pmeDefile) { window.__pmeDefile = true; window.addEventListener("scroll", suivre, { passive: true }); }
       suivre();
     }
-    document.documentElement.setAttribute("data-compte", type || "visiteur");    if (window.__pmeInterrupteur) window.__pmeInterrupteur();
+    document.documentElement.setAttribute("data-compte", type || "visiteur"); document.documentElement.toggleAttribute("data-sans-badge", !!sansBadge());    if (window.__pmeInterrupteur) window.__pmeInterrupteur();
   }
 
   /* API pour la page de connexion */
@@ -226,7 +244,8 @@
       location.href = chemin(r && /^[\w-]+\.html/.test(r) ? r : COMPTES[t].accueil);
     },
     deconnecter: function () { ecrire(CLE, null); ecrire(CLE_LU, null); ecrire("pme-profil", null); },
-    type: function () { return type; }
+    type: function () { return type; },
+    sansBadge: sansBadge
   };
 
   dessiner();
@@ -272,6 +291,7 @@
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", activerActions); else activerActions();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reserver); else reserver();
 
   /* Une seule bulle ouverte, fermeture au clic extérieur et à Échap */
   document.addEventListener("toggle", function (e) {

@@ -69,7 +69,7 @@ window.PMERdv = (function () {
   var fPro, b;
   function vide() { return { titre: '', date: '', de: '09:00', a: '10:00', visio: false, lieu: '', places: '', texte: '', portee: 'Toutes les PME' }; }
   function proposer(texte) {
-    if (S.connecter()) return;
+    if (S.connecter() || S.badge()) return;
     if (fListe && fListe.open) fListe.close();
     b = b || vide(); if (texte && !b.texte) b.texte = texte;
     fPro = fPro || S.fenetre('s-publier s-pro', 'Proposer un rendez-vous');
